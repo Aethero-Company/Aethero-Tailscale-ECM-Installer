@@ -1,0 +1,4 @@
+tailscale_arm64/
+*.tgz
+*.tar.gz
+*.run
