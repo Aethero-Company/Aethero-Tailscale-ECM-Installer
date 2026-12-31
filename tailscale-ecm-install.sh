@@ -56,6 +56,14 @@ install -D -m 0644 ${TAILSCALE_BIN}/systemd/tailscaled.defaults /data/tailscale/
 install -m 0755 ${TAILSCALE_BIN}/tailscaled /data/tailscale/service/tailscaled
 install -m 0755 ${TAILSCALE_BIN}/tailscale /data/tailscale/tailscale
 
+if [ -d "/data/.ext-bin" ]; then
+    log "Creating symlink for tailscale on system PATH"
+    ln -sf /data/tailscale/tailscale /data/.ext-bin
+else
+    warn ".ext-bin does not exist, cannot create tailscale symlink on PATH"
+    warn "You will need to call tailscale by absolute path, /data/tailscale/tailscale"
+fi
+
 cat > /data/etc/systemd/system/tailscaled.service << 'EOF'
 [Unit]
 Description=Tailscale node agent
